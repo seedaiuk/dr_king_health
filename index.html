@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Dr King Health (Greenford) — OSINT Profile</title>
+<style>
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: #1a3c5a;
+    margin-top: 1.5em;
+}
+h1 {
+    border-bottom: 2px solid #1a3c5a;
+    padding-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+h1 img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    margin: 0;
+}
+
+/* Top-right datetime panel (London timezone) */
+.top-panel {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1em;
+}
+.timestamp-panel {
+    background: #eef2f7;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+    color: #1a3c5a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Collapsible details (accordion) */
+details {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.6em 1em;
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3c5a;
+    font-size: 1.15em;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    margin: 0;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::before {
+    content: "▶ ";
+    font-size: 0.7em;
+}
+details[open] summary::before {
+    content: "▼ ";
+    font-size: 0.7em;
+}
+details[open] {
+    background: #fafbfc;
+}
+details summary:hover {
+    background: #e4e9f0;
+}
+details > * {
+    padding: 0 1em 1em 1em;
+}
+details > p, details > table, details > ul {
+    margin-top: 0;
+}
+details ul {
+    margin-left: 0;
+    padding-left: 2em;
+}
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+a[target="_blank"]::after {
+    content: "↪";
+    font-size: 0.6em;
+    color: #888;
+    margin-left: 0.1em;
+    position: relative;
+    top: -1px;
+}
+.table-wrap {
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.table-wrap table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95em;
+    table-layout: fixed;
+    margin: 0;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.6em 0.8em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+th {
+    background: #f4f4f4;
+    font-weight: 600;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.meta, .bottom-line {
+    background: #f9f9f9;
+    border-left: 4px solid #1a3c5a;
+    padding: 1em;
+    margin: 1.5em 0;
+    font-size: 0.9em;
+}
+.note {
+    font-size: 0.85em;
+    color: #666;
+    font-style: italic;
+}
+footer.seedai-footer {
+    margin-top: 3em;
+    padding: 1.5em 1em;
+    border-top: 1px solid #ccc;
+    background: #f4f6f8;
+    text-align: center;
+}
+.seedai-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.75em;
+    justify-content: center;
+}
+.seedai-icon {
+    font-size: 1.5em;
+}
+.seedai-name {
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1.1em;
+    color: #1a3c5a;
+    text-transform: uppercase;
+}
+.seedai-notice {
+    font-size: 0.85em;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Star rating (inline SVG, supports fractional) */
+.stars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+}
+.social-logo {
+    height: 1em;
+    width: auto;
+    vertical-align: middle;
+    border: none;
+    margin: 0 0.1em;
+    display: inline;
+    box-shadow: none;
+}
+
+</style>
+</head>
+<body>
+<div class="top-panel">
+    <div class="timestamp-panel">08 Dec 2026 10:38 GMT</div>
+</div>
+<h1>🏥 Dr King Health — Profile</h1>
+<p><strong>Source:</strong> hardcoded (observed from Companies House + DNS lookup; not live Places API)</p>
+<p><strong>Live API:</strong> False</p>
+
+<h2 id="google-maps-business-details">📍 Google Maps Business Details</h2>
+<p><strong>Name:</strong> Dr King Health Foods Ltd</p>
+<p><strong>Address:</strong> 2 Marina Court, Marnham Crescent, Greenford, UB6 9SS, United Kingdom</p>
+<p><strong>Postcode:</strong> UB6 9SS</p>
+<p><strong>Category:</strong> Food Manufacturer</p>
+<h3>Services observed</h3>
+<ul>
+<li>Breakfast cereal manufacture</li>
+<li>Cereals-based food manufacture</li>
+</ul>
+<h2 id="companies-house">🏢 Companies House — DR KING HEALTH FOODS LTD</h2>
+<p>Registered at Companies House (UK):</p>
+<p><strong>Company name:</strong> DR KING HEALTH FOODS LTD</p>
+<p><strong>Company number:</strong> 08634397</p>
+<p><strong>Incorporation date:</strong> 1 August 2013</p>
+<p><strong>Registered office address:</strong> 2 Marina Court, Marnham Crescent, Greenford, UB6 9SS</p>
+<p><strong>Company status:</strong> Active</p>
+<p><strong>Nature of business (SIC):</strong> 10612 — Manufacture of breakfast cereals and cereals-based food</p>
+<p><strong>Latest accounts made up to:</strong> 31 August 2025</p>
+
+<h3>Company officers</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Officer</th><th>Role</th><th>Date of birth</th><th>Appointed</th><th>Resigned</th><th>Nationality</th><th>Country of residence</th><th>Occupation</th>
+</tr></thead><tbody>
+</tbody></table></div>
+<p><strong>Total officers:</strong> 0 (redacted — subscribers only)</p>
+<p><strong>Company secretary:</strong> None listed</p>
+<p><strong>Changes in company management:</strong> None recorded</p>
+<p><strong>Source:</strong> Companies House [find-and-update.company-information.service.gov.uk/company/08634397]</p>
+<h2 id="socials-directory-listings">📱 Socials & Directories</h2>
+<p>All fetched passively; no login, no scraping, no active enumeration.</p>
+<details><summary>drkinghealth.co.uk</summary>
+<p><strong>URL:</strong> <a href="https://drkinghealth.co.uk/" target="_blank" rel="noopener noreferrer">https://drkinghealth.co.uk/</a></p>
+<p><strong>Visible name:</strong> drkinghealth.co.uk</p>
+<p><strong>Visible details:</strong> Domain registered 5 Dec 2026 via Realtime Register BV t/a Axidomains. Parked on Hostinger (atlas.dns-parking.com / hyperion.dns-parking.com). A records: 91.108.103.63, 185.77.97.72. SPF: v=spf1 include:_spf.mail.hostinger.com ~all. DMARC: v=DMARC1; p=none (monitoring only).</p>
+<p><strong>Source:</strong> observed (DNS + RDAP lookup)</p>
+</details>
+<details><summary>drkinghealth.com</summary>
+<p><strong>URL:</strong> <a href="https://drkinghealth.com/" target="_blank" rel="noopener noreferrer">https://drkinghealth.com/</a></p>
+<p><strong>Visible name:</strong> drkinghealth.com</p>
+<p><strong>Visible details:</strong> Domain active on StackDNS (ns1-4.stackdns.com). A record: 185.151.30.126. MX: mx.stackmail.com. SPF: v=spf1 include:spf.stackmail.com a mx -all. No DMARC policy found.</p>
+<p><strong>Source:</strong> observed (DNS lookup)</p>
+</details>
+
+<footer class="seedai-footer">
+    <div class="seedai-brand">
+        <span class="seedai-icon">🌱</span>
+        <span class="seedai-name">seedAI</span>
+    </div>
+    <div class="seedai-notice">
+        Generated by <strong>Project Redress</strong> (UK jurisdiction).
+        All data passively observed from public pages.
+        No scraping, no login, no unauthorised access.
+        Review before use.
+    </div>
+</footer>
+<script>
+    // Force a fresh load from the server on first visit so iPhone Safari
+    // does not serve a stale cached copy. sessionStorage prevents a reload loop.
+    if (!sessionStorage.getItem('drKingHealthRefreshed')) {
+        sessionStorage.setItem('drKingHealthRefreshed', '1');
+        window.location.reload();
+    }
+</script>
+</body>
+</html>
