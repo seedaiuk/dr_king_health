@@ -547,6 +547,32 @@ def _link(text: str, url: str | None) -> str:
     )
 
 
+def _emoji_to_favicon(emoji: str, size: int = 128) -> str:
+    """Return an SVG favicon data URI with the given emoji centered."""
+    # Map common emojis to hex-safe identifiers for the data URI
+    safe_emoji = emoji.replace("#", "%23").replace("?", "%3F")
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="0 0 {size} {size}">'
+        f'<rect width="{size}" height="{size}" fill="#1a3c5a" rx="{size * 0.16}"/>'
+        f'<text x="50%" y="50%" '
+        f'font-size="{size * 0.55}" '
+        f'text-anchor="middle" '
+        f'dominant-baseline="central">{emoji}</text>'
+        f'</svg>'
+    )
+    return "data:image/svg+xml," + svg
+
+
+def _favicon_links(favicon_data_uri: str) -> str:
+    """Return HTML link tags for favicon and application icon."""
+    return (
+        f'<link rel="icon" type="image/svg+xml" href="{favicon_data_uri}">'
+        f'<link rel="icon" type="image/png" href="{favicon_data_uri}">'
+        f'<link rel="apple-touch-icon" href="{favicon_data_uri}">'
+    )
+
+
 def render_html(
     gmaps: dict[str, Any],
     socials: dict[str, Any],
@@ -569,6 +595,10 @@ def render_html(
     lines.append('<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">')
     lines.append('<meta http-equiv="Pragma" content="no-cache">')
     lines.append('<meta http-equiv="Expires" content="0">')
+    # ---- Favicon from H1 emoji ----
+    favicon_uri = _emoji_to_favicon(config.h1_emoji)
+    lines.append(_favicon_links(favicon_uri))
+
     lines.append(f"<title>{_esc(config.page_title)}</title>")
     lines.append("<style>")
     lines.append(HTML_CSS)
