@@ -453,6 +453,25 @@ img {
     margin: 0;
     display: block;
 }
+.old-badge {
+    display: inline-block;
+    background: #b91c1c;
+    color: #fff;
+    font-size: 0.68em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.old-note {
+    font-size: 0.85em;
+    color: #b91c1c;
+    font-style: italic;
+    margin: 0.25em 0 0.75em 0;
+}
 .meta, .bottom-line {
     background: #f9f9f9;
     border-left: 4px solid #1a3c5a;
@@ -651,20 +670,30 @@ def render_html(
             for rel in config.related_profiles
         )
         lines.append(f'<p><strong>Related:</strong> {related}</p>')
+
+    # ---- Current contact details (new data at top) ----
+    if gmaps.get("phone") or gmaps.get("website"):
+        lines.append("<hr>")
+        lines.append('<p><strong>Current phone:</strong> '
+                     f'{_esc(gmaps.get("phone", ""))}</p>')
+        if gmaps.get("website"):
+            lines.append(f'<p><strong>Current website:</strong> '
+                         f'{_link("website", gmaps.get("website"))}</p>')
+
+    lines.append("")
+    lines.append("<hr>")
+    lines.append('<p><em>All sections below are previous OSINT observations (marked OLD) — retained for reference.</em></p>')
     lines.append("")
 
     # ---- Google Maps Business Details ----
-    lines.append('<h2 id="google-maps-business-details">📍 Google Maps Business Details</h2>')
+    lines.append('<h2 id="google-maps-business-details">📍 Google Maps Business Details <span class="old-badge">OLD</span></h2>')
+    lines.append('<p class="old-note">Previous observation — superseded by current phone/website at top of page.</p>')
     lines.append(f'<p><strong>Name:</strong> {_esc(gmaps.get("name"))}</p>')
     if gmaps.get("also_known_as"):
         lines.append(f'<p><strong>Also known as:</strong> {_esc(", ".join(gmaps.get("also_known_as", [])))}</p>')
     lines.append(f'<p><strong>Address:</strong> {_esc(gmaps.get("address"))}</p>')
     if gmaps.get("postcode"):
         lines.append(f'<p><strong>Postcode:</strong> {_esc(gmaps.get("postcode"))}</p>')
-    if gmaps.get("phone"):
-        lines.append(f'<p><strong>Phone:</strong> {_esc(gmaps.get("phone"))} ({_esc(gmaps.get("international_phone"))})</p>')
-    if gmaps.get("website"):
-        lines.append(f'<p><strong>Website:</strong> {_link("website", gmaps.get("website"))}</p>')
     if gmaps.get("about_us_url"):
         lines.append(f'<p><strong>About Us:</strong> {_link("About Us", gmaps.get("about_us_url"))}</p>')
     if gmaps.get("category"):
@@ -695,7 +724,8 @@ def render_html(
     # ---- Companies House ----
     ch = config.companies_house
     if ch:
-        lines.append(f'<h2 id="companies-house">🏢 Companies House — {_esc(ch.get("company_name", ""))}</h2>')
+        lines.append(f'<h2 id="companies-house">🏢 Companies House — {_esc(ch.get("company_name", ""))} <span class="old-badge">OLD</span></h2>')
+        lines.append('<p class="old-note">Previous Companies House observation — retained for reference.</p>')
         lines.append("<p>Registered at Companies House (UK):</p>")
         lines.append(f'<p><strong>Company name:</strong> {_esc(ch.get("company_name"))}</p>')
         lines.append(f'<p><strong>Company number:</strong> {_esc(ch.get("company_number"))}</p>')
@@ -728,7 +758,8 @@ def render_html(
         lines.append(f'<p><strong>Source:</strong> {_esc(ch.get("source"))}</p>')
 
     # ---- Socials & Directory Listings ----
-    lines.append('<h2 id="socials-directory-listings">📱 Socials & Directories</h2>')
+    lines.append('<h2 id="socials-directory-listings">📱 Socials & Directories <span class="old-badge">OLD</span></h2>')
+    lines.append('<p class="old-note">Previous passive observations — retained for reference.</p>')
     lines.append("<p>All fetched passively; no login, no scraping, no active enumeration.</p>")
     for platform, info in socials.items():
         if platform == "_meta":
