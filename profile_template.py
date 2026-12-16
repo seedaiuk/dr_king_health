@@ -678,8 +678,8 @@ def render_html(
                  '(marked OLD) — retained for reference.</em></p>')
     lines.append("")
 
-    # ---- Google Maps Business Details ----
-    lines.append('<h2 id="google-maps-business-details">📍 Google Maps Business Details <span class="old-badge">OLD</span></h2>')
+    # ---- Google Maps only ----
+    lines.append('<h2 id="google-maps-business-details">📍 Google Maps only <span class="old-badge">OLD</span></h2>')
     lines.append('<p class="old-note">Previous observation — superseded by current phone/website at top of page.</p>')
     lines.append(f'<p><strong>Name:</strong> {_esc(gmaps.get("name"))}</p>')
     if gmaps.get("also_known_as"):
