@@ -620,7 +620,7 @@ def render_html(
     lines.append('<meta http-equiv="Expires" content="0">')
     # ---- Favicon: use company logo if available, else emoji SVG ----
     if config.logo_file:
-        favicon_href = config.logo_file
+        favicon_href = f"{config.logo_file}?v=2"
     else:
         favicon_uri = _emoji_to_favicon(config.h1_emoji, size=128)
         favicon_href = favicon_uri
