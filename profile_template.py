@@ -606,12 +606,8 @@ def _emoji_to_favicon(emoji: str, size: int = 128) -> str:
 
 
 def _favicon_links(favicon_data_uri: str) -> str:
-    """Return HTML link tags for favicon and application icon."""
-    return (
-        f'<link rel="icon" type="image/svg+xml" href="{favicon_data_uri}">'
-        f'<link rel="icon" type="image/png" href="{favicon_data_uri}">'
-        f'<link rel="apple-touch-icon" href="{favicon_data_uri}">'
-    )
+    """Return a single favicon link tag (deduplicated)."""
+    return f'<link rel="icon" href="{favicon_data_uri}">'
 
 
 def render_html(

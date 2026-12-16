@@ -20,7 +20,7 @@ CONFIG = ProfileConfig(
     company_name="Dr King Health Foods Ltd",
     company_short="Dr King Health",
     page_title="Dr King Health (Greenford) — OSINT Profile",
-    h1_emoji="🏥",
+    h1_emoji="",
     h1_text="Dr King Health — Profile",
     search_query="Dr King Health Foods 2 Marina Court Marnham Crescent Greenford UB6 9SS",
     live_api_enabled=False,
@@ -90,7 +90,7 @@ CONFIG = ProfileConfig(
     footer_brand="seedAI",
     output_filename="index.html",
     logo_file="logo.jpg",
-    logo_rotate_deg=3.0,
+    logo_rotate_deg=0.0,
     related_profiles=[
         {
             "name": "Herbal Zen — Profile",
