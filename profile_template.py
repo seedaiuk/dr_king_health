@@ -708,7 +708,8 @@ def render_html(
     lines.append("")
 
     # ---- Google Maps ----
-    lines.append('<h2 id="google-maps-business-details">📍 Google Maps <span class="old-badge">OLD</span></h2>')
+    lines.append('<details>')
+    lines.append('<summary>📍 Google Maps <span class="old-badge">OLD</span></summary>')
     lines.append('<p class="old-note">Previous observation — superseded by current phone/website at top of page.</p>')
     lines.append(f'<p><strong>Name:</strong> {_esc(gmaps.get("name"))}</p>')
     if gmaps.get("also_known_as"):
@@ -742,6 +743,7 @@ def render_html(
         for entry in gmaps["hours"]:
             lines.append(f"<li>{_esc(entry)}</li>")
         lines.append("</ul>")
+    lines.append('</details>')
 
     # ---- Companies House ----
     ch = config.companies_house
@@ -777,10 +779,11 @@ def render_html(
         lines.append(f'<p><strong>Total officers:</strong> {_esc(ch.get("total_officers"))}</p>')
         lines.append(f'<p><strong>Company secretary:</strong> {_esc(ch.get("company_secretary"))}</p>')
         lines.append(f'<p><strong>Changes in company management:</strong> {_esc(ch.get("management_changes"))}</p>')
-        lines.append(f'<p><strong>Source:</strong> {_esc(ch.get("source"))}</p>')
+        lines.append(f'<p><strong>📄 Source:</strong> {_esc(ch.get("source"))}</p>')
 
     # ---- Socials & Directory Listings ----
-    lines.append('<h2 id="socials-directory-listings">📱 Socials & Directories <span class="old-badge">OLD</span></h2>')
+    lines.append('<details>')
+    lines.append('<summary>📱 Socials & Directories <span class="old-badge">OLD</span></summary>')
     lines.append('<p class="old-note">Previous passive observations — retained for reference.</p>')
     lines.append("<p>All fetched passively; no login, no scraping, no active enumeration.</p>")
     for platform, info in socials.items():
@@ -806,7 +809,7 @@ def render_html(
             lines.append(f'<p><strong>Visible details:</strong> {_esc(info.get("visible_details"))}</p>')
         if info.get("name") and info.get("name") != socials.get(platform, {}).get("visible_name"):
             lines.append(f'<p><strong>Listing name:</strong> {_esc(info.get("name"))}</p>')
-        lines.append(f'<p><strong>Source:</strong> {_esc(info.get("source"))}</p>')
+        lines.append(f'<p><strong>📄 Source:</strong> {_esc(info.get("source"))}</p>')
         if platform == "trustpilot":
             lines.append(f'<p><strong>Company:</strong> {_esc(info.get("company_name"))}</p>')
             lines.append(f'<p><strong>Website:</strong> {_link("Website", info.get("website"))}</p>')
@@ -815,6 +818,7 @@ def render_html(
             lines.append(f'<p><strong>Star rating breakdown:</strong> {_esc(info.get("star_breakdown"))}</p>')
             lines.append(f'<p><strong>Recent review:</strong> {_esc(info.get("recent_review"))}</p>')
         lines.append("</details>")
+    lines.append('</details>')
 
     # ---- Close page-content wrapper ----
     lines.append("</div>")
