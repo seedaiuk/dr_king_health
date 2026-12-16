@@ -645,32 +645,39 @@ def render_html(
             f'aria-hidden="true"></span>'
         )
     lines.append(f'<h1>{logo_html}{config.h1_emoji} {_esc(config.h1_text)}</h1>')
-    lines.append(f'<p><strong>Source:</strong> {_esc(gmaps.get("source"))}</p>')
+
+    # ---- Current info at top (prominent header block) ----
+    lines.append("<hr>")
+    lines.append('<p><strong>Source:</strong> '
+                 f'{_esc(gmaps.get("source"))}</p>')
     lines.append(f'<p><strong>Live API:</strong> {gmaps.get("live")}</p>')
     if gmaps.get("live_error"):
         lines.append(f'<p><strong>Live error:</strong> {_esc(gmaps.get("live_error"))}</p>')
+    if config.site_url:
+        lines.append(f'<p><strong>Home:</strong> '
+                     f'<a href="{_esc(config.site_url)}" target="_blank" '
+                     f'rel="noopener noreferrer">{_esc(config.site_url)}</a></p>')
     if config.related_profiles:
         related = " · ".join(
-            f'<a href="{_esc(rel.get("url",""))}" target="_blank" rel="noopener noreferrer">'
-            f'{_esc(rel.get("icon","📋"))} {_esc(rel.get("name",""))}</a>'
+            f'<a href="{_esc(rel.get("url",""))}" target="_blank" '
+            f'rel="noopener noreferrer">{_esc(rel.get("icon","📋"))} '
+            f'{_esc(rel.get("name",""))}</a>'
             for rel in config.related_profiles
         )
         lines.append(f'<p><strong>Related:</strong> {related}</p>')
-    if config.site_url:
-        lines.append(f'<p><strong>Home:</strong> <a href="{_esc(config.site_url)}" target="_blank" rel="noopener noreferrer">{_esc(config.site_url)}</a></p>')
 
-    # ---- Current contact details (new data at top) ----
-    if gmaps.get("phone") or gmaps.get("website"):
-        lines.append("<hr>")
-        lines.append('<p><strong>Current phone:</strong> '
-                     f'{_esc(gmaps.get("phone", ""))}</p>')
-        if gmaps.get("website"):
-            lines.append(f'<p><strong>Current website:</strong> '
-                         f'{_link("website", gmaps.get("website"))}</p>')
+    # ---- Current contact details (new data — most prominent) ----
+    lines.append("<hr>")
+    lines.append('<p><strong>Current phone:</strong> '
+                 f'{_esc(gmaps.get("phone", ""))}</p>')
+    if gmaps.get("website"):
+        lines.append(f'<p><strong>Current website:</strong> '
+                     f'{_link("website", gmaps.get("website"))}</p>')
 
     lines.append("")
     lines.append("<hr>")
-    lines.append('<p><em>All sections below are previous OSINT observations (marked OLD) — retained for reference.</em></p>')
+    lines.append('<p><em>All sections below are previous OSINT observations '
+                 '(marked OLD) — retained for reference.</em></p>')
     lines.append("")
 
     # ---- Google Maps Business Details ----
