@@ -19,7 +19,7 @@ from profile_template import ProfileConfig, main  # noqa: E402
 CONFIG = ProfileConfig(
     company_name="Dr King Health Foods Ltd",
     company_short="Dr King Health",
-    page_title="Dr King Health (Greenford) — OSINT Profile",
+    page_title="Dr King Health",
     h1_emoji="",
     h1_text="Dr King Health — Profile",
     search_query="Dr King Health Foods 2 Marina Court Marnham Crescent Greenford UB6 9SS",
