@@ -403,12 +403,17 @@ a:hover {
     text-decoration: underline;
 }
 a[target="_blank"]::after {
-    content: "↪";
-    font-size: 0.6em;
-    color: #888;
-    margin-left: 0.1em;
+    content: "";
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.15em;
     position: relative;
-    top: -1px;
+    top: 0.05em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1h4v4h1V0H0v1h4z' fill='%23666'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.7;
 }
 .table-wrap {
     overflow-x: auto;
