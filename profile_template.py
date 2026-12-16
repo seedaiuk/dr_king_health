@@ -591,26 +591,9 @@ def _link(text: str, url: str | None) -> str:
     )
 
 
-def _emoji_to_favicon(emoji: str, size: int = 128) -> str:
-    """Return an SVG favicon data URI with the given emoji centered."""
-    # Map common emojis to hex-safe identifiers for the data URI
-    safe_emoji = emoji.replace("#", "%23").replace("?", "%3F")
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'viewBox="0 0 {size} {size}">'
-        f'<rect width="{size}" height="{size}" fill="#1a3c5a" rx="{size * 0.16}"/>'
-        f'<text x="50%" y="50%" '
-        f'font-size="{size * 0.55}" '
-        f'text-anchor="middle" '
-        f'dominant-baseline="central">{emoji}</text>'
-        f'</svg>'
-    )
-    return "data:image/svg+xml," + svg
-
-
-def _favicon_links(favicon_data_uri: str) -> str:
+def _favicon_links(favicon_href: str) -> str:
     """Return a single favicon link tag (deduplicated)."""
-    return f'<link rel="icon" href="{favicon_data_uri}">'
+    return f'<link rel="icon" href="{favicon_href}">'
 
 
 def render_html(
@@ -635,9 +618,13 @@ def render_html(
     lines.append('<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">')
     lines.append('<meta http-equiv="Pragma" content="no-cache">')
     lines.append('<meta http-equiv="Expires" content="0">')
-    # ---- Favicon from H1 emoji ----
-    favicon_uri = _emoji_to_favicon(config.h1_emoji)
-    lines.append(_favicon_links(favicon_uri))
+    # ---- Favicon: use company logo if available, else emoji SVG ----
+    if config.logo_file:
+        favicon_href = config.logo_file
+    else:
+        favicon_uri = _emoji_to_favicon(config.h1_emoji, size=128)
+        favicon_href = favicon_uri
+    lines.append(_favicon_links(favicon_href))
 
     lines.append(f"<title>{_esc(config.page_title)}</title>")
     lines.append("<style>")
