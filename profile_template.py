@@ -667,7 +667,6 @@ def render_html(
         lines.append(f'<p><strong>Related:</strong> {related}</p>')
 
     # ---- Current contact details (new data — most prominent) ----
-    lines.append("<hr>")
     lines.append('<p><strong>Current phone:</strong> '
                  f'{_esc(gmaps.get("phone", ""))}</p>')
     if gmaps.get("website"):
