@@ -8,251 +8,30 @@
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="logo.jpg?v=2">
 <title>Dr King Health</title>
-<style>
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                 "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
-    color: #222;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-    background: #fff;
-}
-h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
-    color: #1a3c5a;
-    margin-top: 1.5em;
-}
-h1 {
-    border-bottom: 2px solid #1a3c5a;
-    padding-bottom: 0.5em;
-    display: flex;
-    align-items: center;
-    gap: 0.75em;
-}
-h1 img {
-    width: 32px;
-    height: 32px;
-    border: none;
-    margin: 0;
-}
-
-/* Top-right datetime panel (London timezone) */
-.top-panel {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 1em;
-}
-.timestamp-panel {
-    background: #eef2f7;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 0.5em 1em;
-    font-size: 0.9em;
-    color: #1a3c5a;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Collapsible details (accordion) */
-details {
-    margin: 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    overflow: hidden;
-}
-summary {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.6em 1em;
-    background: #eef2f7;
-    font-weight: 600;
-    color: #1a3c5a;
-    font-size: 1.15em;
-    cursor: pointer;
-    outline: none;
-    list-style: none;
-    margin: 0;
-}
-summary::-webkit-details-marker {
-    display: none;
-}
-summary::before {
-    content: "▶ ";
-    font-size: 0.7em;
-}
-details[open] summary::before {
-    content: "▼ ";
-    font-size: 0.7em;
-}
-details[open] {
-    background: #fafbfc;
-}
-details summary:hover {
-    background: #e4e9f0;
-}
-details > * {
-    padding: 0 1em 1em 1em;
-}
-details > p, details > table, details > ul {
-    margin-top: 0;
-}
-details ul {
-    margin-left: 0;
-    padding-left: 2em;
-}
-a {
-    color: #0066cc;
-    text-decoration: none;
-}
-a:hover {
-    text-decoration: underline;
-}
-a[target="_blank"]::after {
-    content: "";
-    display: inline-block;
-    width: 0.75em;
-    height: 0.75em;
-    margin-left: 0.15em;
-    position: relative;
-    top: 0.05em;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1h4v4h1V0H0v1h4z' fill='%23666'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0.7;
-}
-.table-wrap {
-    overflow-x: auto;
-    margin: 1em 0;
-}
-.table-wrap table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 0.95em;
-    table-layout: fixed;
-    margin: 0;
-}
-th, td {
-    border: 1px solid #ccc;
-    padding: 0.6em 0.8em;
-    text-align: left;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
-}
-th {
-    background: #f4f4f4;
-    font-weight: 600;
-}
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 1em auto;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-.company-logo {
-    width: 48px;
-    height: 48px;
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 8px;
-}
-.company-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border: none;
-    margin: 0;
-    display: block;
-}
-.old-badge {
-    display: inline-block;
-    background: #b91c1c;
-    color: #fff;
-    font-size: 0.68em;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 4px;
-    margin-left: 8px;
-    vertical-align: middle;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-.old-note {
-    font-size: 0.85em;
-    color: #b91c1c;
-    font-style: italic;
-    margin: 0.25em 0 0.75em 0;
-}
-.meta, .bottom-line {
-    background: #f9f9f9;
-    border-left: 4px solid #1a3c5a;
-    padding: 1em;
-    margin: 1.5em 0;
-    font-size: 0.9em;
-}
-.note {
-    font-size: 0.85em;
-    color: #666;
-    font-style: italic;
-}
-footer.seedai-footer {
-    margin-top: 3em;
-    padding: 1.5em 1em;
-    border-top: 1px solid #ccc;
-    background: #f4f6f8;
-    text-align: center;
-}
-.seedai-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    margin-bottom: 0.75em;
-    justify-content: center;
-}
-.seedai-icon {
-    font-size: 1.5em;
-}
-.seedai-name {
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 1.1em;
-    color: #1a3c5a;
-    text-transform: uppercase;
-}
-.seedai-notice {
-    font-size: 0.85em;
-    color: #555;
-    line-height: 1.5;
-}
-
-/* Star rating (inline SVG, supports fractional) */
-.stars {
-    display: inline-flex;
-    gap: 3px;
-    align-items: center;
-}
-.social-logo {
-    height: 1em;
-    width: auto;
-    vertical-align: middle;
-    border: none;
-    margin: 0 0.1em;
-    display: inline;
-    box-shadow: none;
-}
-
-</style>
+<link rel="stylesheet" href="global.css">
 </head>
 <body>
-<div class="top-panel">
-    <div class="timestamp-panel">16 Dec 2026 14:12 GMT</div>
-</div>
+<nav class="top-nav" id="top-nav">
+    <div class="nav-brand">
+        <div class="logo-wrap" onclick="window.location.reload()" style="cursor:pointer;">
+            <img class="logo-img" src="logo.jpg?v=2" alt="logo">
+        </div>
+        <div class="nav-title">
+            <div class="nav-title-main"><span style="color:var(--accent);">Dr King Health</span> <span style="color:var(--text);">Dr King Health — Profile</span></div>
+            <div class="nav-title-sub">16 Dec 2026 14:21 GMT GMT</div>
+        </div>
+    </div>
+    <div class="nav-right">
+        <div class="nav-theme svg-btn" title="Toggle dark/light theme" id="nav-theme">
+            <svg class="svg-icon theme-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79" fill="#ffffff" stroke="none"/></svg>
+            <svg class="svg-icon theme-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </div>
+        <div class="nav-refresh svg-btn" onclick="window.location.reload()" title="Refresh page">
+            <svg class="svg-icon refresh-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 18.5 A7.5 7.5 0 1 1 18.5 8.25"/><path d="M18.5 8.25 L13 4 L13 12.5 Z" fill="var(--accent)" stroke="none"/></svg>
+        </div>
+    </div>
+</nav>
+<div class="page-content">
 <h1><span class="company-logo" style="transform: rotate(0.0deg);"><img src="logo.jpg" alt="Dr King Health Foods Ltd logo" aria-hidden="true"></span> Dr King Health — Profile</h1>
 <h2>📄 Source: hardcoded (observed from Companies House + DNS lookup; not live Places API)</h2>
 <h2>🔌 Live API: False</h2>
@@ -310,6 +89,7 @@ footer.seedai-footer {
 <p><strong>Visible details:</strong> Domain active on StackDNS (ns1-4.stackdns.com). A record: 185.151.30.126. MX: mx.stackmail.com. SPF: v=spf1 include:spf.stackmail.com a mx -all. No DMARC policy found.</p>
 <p><strong>Source:</strong> observed (DNS lookup)</p>
 </details>
+</div>
 
 <footer class="seedai-footer">
     <div class="seedai-brand">
@@ -323,15 +103,37 @@ footer.seedai-footer {
         Review before use.
     </div>
 </footer>
+<script src="global.js"></script>
 <script>
-    // Force a fresh load from the server on first visit so iPhone Safari
-    // does not serve a stale cached copy. sessionStorage prevents a reload loop.
-    if (!sessionStorage.getItem('drKingHealthRefreshed')) {
-        sessionStorage.setItem('drKingHealthRefreshed', '1');
-        window.location.reload();
+(function() {
+    var themeEl = document.getElementById('nav-theme');
+    var root = document.documentElement;
+
+    function sunEl() { return themeEl.querySelector('.theme-sun'); }
+    function moonEl() { return themeEl.querySelector('.theme-moon'); }
+
+    function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('profile-theme', theme);
+        if (themeEl) {
+            var isLight = theme === 'light';
+            sunEl().style.display = isLight ? 'block' : 'none';
+            moonEl().style.display = isLight ? 'none' : 'block';
+        }
     }
-    // Dynamic reload after 1 minute to refresh the page content
-    setTimeout(function() { location.reload(); }, 60000);
+
+    function toggleTheme() {
+        var current = root.getAttribute('data-theme') || 'dark';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    if (themeEl) {
+        themeEl.addEventListener('click', toggleTheme);
+    }
+
+    var saved = localStorage.getItem('profile-theme');
+    setTheme(saved || 'dark');
+})();
 </script>
 </body>
 </html>

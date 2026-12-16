@@ -79,6 +79,10 @@ class ProfileConfig:
     # ---- Site URL (canonical GitHub Pages address) ----
     site_url: str | None = None
 
+    # ---- External CSS / JS (linked, not inline) ----
+    css_url: str | None = None
+    js_url: str | None = None
+
 
 # ---------------------------------------------------------------------------
 # Places API wiring (shared)
@@ -632,14 +636,39 @@ def render_html(
     lines.append(_favicon_links(favicon_href))
 
     lines.append(f"<title>{_esc(config.page_title)}</title>")
-    lines.append("<style>")
-    lines.append(HTML_CSS)
-    lines.append("</style>")
+    if config.css_url:
+        lines.append(f'<link rel="stylesheet" href="{config.css_url}">')
+    else:
+        lines.append("<style>")
+        lines.append(HTML_CSS)
+        lines.append("</style>")
     lines.append("</head>")
     lines.append("<body>")
-    lines.append('<div class="top-panel">')
-    lines.append(f'    <div class="timestamp-panel">{_esc(timestamp)}</div>')
-    lines.append("</div>")
+
+    # ---- Dash-style top nav bar =====
+    lines.append('<nav class="top-nav" id="top-nav">')
+    lines.append('    <div class="nav-brand">')
+    lines.append(f'        <div class="logo-wrap" onclick="window.location.reload()" style="cursor:pointer;">')
+    lines.append(f'            <img class="logo-img" src="{favicon_href}" alt="logo">')
+    lines.append('        </div>')
+    lines.append('        <div class="nav-title">')
+    lines.append(f'            <div class="nav-title-main"><span style="color:var(--accent);">{config.company_short}</span> <span style="color:var(--text);">{_esc(config.h1_text)}</span></div>')
+    lines.append(f'            <div class="nav-title-sub">{timestamp} GMT</div>')
+    lines.append('        </div>')
+    lines.append('    </div>')
+    lines.append('    <div class="nav-right">')
+    lines.append('        <div class="nav-theme svg-btn" title="Toggle dark/light theme" id="nav-theme">')
+    lines.append('            <svg class="svg-icon theme-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79" fill="#ffffff" stroke="none"/></svg>')
+    lines.append('            <svg class="svg-icon theme-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>')
+    lines.append('        </div>')
+    lines.append('        <div class="nav-refresh svg-btn" onclick="window.location.reload()" title="Refresh page">')
+    lines.append('            <svg class="svg-icon refresh-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 18.5 A7.5 7.5 0 1 1 18.5 8.25"/><path d="M18.5 8.25 L13 4 L13 12.5 Z" fill="var(--accent)" stroke="none"/></svg>')
+    lines.append('        </div>')
+    lines.append('    </div>')
+    lines.append('</nav>')
+
+    # ---- Page content wrapper ----
+    lines.append('<div class="page-content">')
 
     # ---- Header ----
     logo_html = ""
@@ -787,6 +816,9 @@ def render_html(
             lines.append(f'<p><strong>Recent review:</strong> {_esc(info.get("recent_review"))}</p>')
         lines.append("</details>")
 
+    # ---- Close page-content wrapper ----
+    lines.append("</div>")
+
     # ---- Footer ----
     lines.append("")
     lines.append('<footer class="seedai-footer">')
@@ -802,17 +834,54 @@ def render_html(
     lines.append("    </div>")
     lines.append("</footer>")
 
-    # ---- Cache-busting reload for iOS Safari ----
+    if config.js_url:
+        lines.append(f'<script src="{config.js_url}"></script>')
+    else:
+        # ---- Cache-busting reload for iOS Safari ----
+        lines.append("<script>")
+        lines.append("    // Force a fresh load from the server on first visit so iPhone Safari")
+        lines.append("    // does not serve a stale cached copy. sessionStorage prevents a reload loop.")
+        lines.append(f"    if (!sessionStorage.getItem('{config.session_storage_key}')) {{")
+        lines.append(f"        sessionStorage.setItem('{config.session_storage_key}', '1');")
+        lines.append("        window.location.reload();")
+        lines.append("    }")
+        lines.append("    // Dynamic reload after 1 minute to refresh the page content")
+        lines.append("    setTimeout(function() { location.reload(); }, 60000);")
+        lines.append("</script>")
+
+    # ---- Theme toggle JS (dash-style) ----
     lines.append("<script>")
-    lines.append("    // Force a fresh load from the server on first visit so iPhone Safari")
-    lines.append("    // does not serve a stale cached copy. sessionStorage prevents a reload loop.")
-    lines.append(f"    if (!sessionStorage.getItem('{config.session_storage_key}')) {{")
-    lines.append(f"        sessionStorage.setItem('{config.session_storage_key}', '1');")
-    lines.append("        window.location.reload();")
+    lines.append("(function() {")
+    lines.append("    var themeEl = document.getElementById('nav-theme');")
+    lines.append("    var root = document.documentElement;")
+    lines.append("")
+    lines.append("    function sunEl() { return themeEl.querySelector('.theme-sun'); }")
+    lines.append("    function moonEl() { return themeEl.querySelector('.theme-moon'); }")
+    lines.append("")
+    lines.append("    function setTheme(theme) {")
+    lines.append("        root.setAttribute('data-theme', theme);")
+    lines.append("        localStorage.setItem('profile-theme', theme);")
+    lines.append("        if (themeEl) {")
+    lines.append("            var isLight = theme === 'light';")
+    lines.append("            sunEl().style.display = isLight ? 'block' : 'none';")
+    lines.append("            moonEl().style.display = isLight ? 'none' : 'block';")
+    lines.append("        }")
     lines.append("    }")
-    lines.append("    // Dynamic reload after 1 minute to refresh the page content")
-    lines.append("    setTimeout(function() { location.reload(); }, 60000);")
+    lines.append("")
+    lines.append("    function toggleTheme() {")
+    lines.append("        var current = root.getAttribute('data-theme') || 'dark';")
+    lines.append("        setTheme(current === 'dark' ? 'light' : 'dark');")
+    lines.append("    }")
+    lines.append("")
+    lines.append("    if (themeEl) {")
+    lines.append("        themeEl.addEventListener('click', toggleTheme);")
+    lines.append("    }")
+    lines.append("")
+    lines.append("    var saved = localStorage.getItem('profile-theme');")
+    lines.append("    setTheme(saved || 'dark');")
+    lines.append("})();")
     lines.append("</script>")
+
     lines.append("</body>")
     lines.append("</html>")
 
