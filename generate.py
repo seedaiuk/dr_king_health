@@ -91,6 +91,7 @@ CONFIG = ProfileConfig(
     output_filename="index.html",
     logo_file="logo.jpg",
     logo_rotate_deg=0.0,
+    site_url="https://seedaiuk.github.io/drkinghealth/",
     related_profiles=[
         {
             "name": "Herbal Zen — Profile",

@@ -76,6 +76,9 @@ class ProfileConfig:
     logo_file: str | None = None
     logo_rotate_deg: float = 3.0
 
+    # ---- Site URL (canonical GitHub Pages address) ----
+    site_url: str | None = None
+
 
 # ---------------------------------------------------------------------------
 # Places API wiring (shared)
@@ -666,6 +669,8 @@ def render_html(
             for rel in config.related_profiles
         )
         lines.append(f'<p><strong>Related:</strong> {related}</p>')
+    if config.site_url:
+        lines.append(f'<p><strong>Home:</strong> <a href="{_esc(config.site_url)}" target="_blank" rel="noopener noreferrer">{_esc(config.site_url)}</a></p>')
 
     # ---- Current contact details (new data at top) ----
     if gmaps.get("phone") or gmaps.get("website"):
@@ -813,6 +818,8 @@ def render_html(
     lines.append(f"        sessionStorage.setItem('{config.session_storage_key}', '1');")
     lines.append("        window.location.reload();")
     lines.append("    }")
+    lines.append("    // Dynamic reload after 1 minute to refresh the page content")
+    lines.append("    setTimeout(function() { location.reload(); }, 60000);")
     lines.append("</script>")
     lines.append("</body>")
     lines.append("</html>")
