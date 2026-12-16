@@ -647,7 +647,6 @@ def render_html(
     lines.append(f'<h1>{logo_html}{config.h1_emoji} {_esc(config.h1_text)}</h1>')
 
     # ---- Current info at top (prominent header block) ----
-    lines.append("<hr>")
     lines.append(f'<h2>📄 Source: {_esc(gmaps.get("source"))}</h2>')
     lines.append(f'<h2>🔌 Live API: {gmaps.get("live")}</h2>')
     if gmaps.get("live_error"):
