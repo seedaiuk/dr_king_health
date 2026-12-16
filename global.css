@@ -281,11 +281,14 @@
     .logo-img {
         width: 40px;
         height: 40px;
+        max-width: 40px;
+        max-height: 40px;
         border-radius: 50%;
         box-shadow: none;
         transition: opacity 0.2s ease;
         display: block;
         margin-top: 1px;
+        object-fit: contain;
     }
     .logo-wrap:hover .logo-img { opacity: 0; }
     .logo-wrap:active .logo-img { opacity: 0; }
