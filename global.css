@@ -2046,7 +2046,7 @@
 details {
     margin: 0 0 1em 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 16px;
     overflow: hidden;
     background: var(--card);
     box-shadow: var(--shadow);
@@ -2072,7 +2072,7 @@ summary::before { content: "▶ "; font-size: 0.7em; }
 details[open] summary::before { content: "▼ "; font-size: 0.7em; }
 details[open] { background: var(--card); }
 details summary:hover { background: var(--hover-bg); border-color: var(--accent); }
-details > * { padding: 0 1em 1em 1em; }
+details > * { padding: 0.5em 1em 1em 1em; }
 details > p, details > table, details > ul { margin-top: 0; }
 details ul { margin-left: 0; padding-left: 2em; }
 
