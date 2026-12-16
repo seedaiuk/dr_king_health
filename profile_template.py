@@ -670,7 +670,6 @@ def render_html(
         lines.append(f'<h2>🌐 Current website: {_link("website", gmaps.get("website"))}</h2>')
 
     lines.append("")
-    lines.append("<hr>")
     lines.append('<p><em>All sections below are previous OSINT observations '
                  '(marked OLD) — retained for reference.</em></p>')
     lines.append("")
