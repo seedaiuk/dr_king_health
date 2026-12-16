@@ -652,7 +652,7 @@ def render_html(
     lines.append(f'            <img class="logo-img" src="{favicon_href}" alt="logo">')
     lines.append('        </div>')
     lines.append('        <div class="nav-title">')
-    lines.append(f'            <div class="nav-title-main"><span style="color:var(--accent);">{config.company_short}</span> <span style="color:var(--text);">{_esc(config.h1_text)}</span></div>')
+    lines.append(f'            <div class="nav-title-main">{config.h1_emoji} {_esc(config.h1_text)}</div>')
     lines.append(f'            <div class="nav-title-sub">{timestamp} GMT</div>')
     lines.append('        </div>')
     lines.append('    </div>')
