@@ -29,9 +29,9 @@ CONFIG = ProfileConfig(
         "name": "Dr King Health Foods Ltd",
         "address": "2 Marina Court, Marnham Crescent, Greenford, UB6 9SS, United Kingdom",
         "postcode": "UB6 9SS",
-        "phone": None,
-        "international_phone": None,
-        "website": None,
+        "phone": "+44 20 7381 5485",
+        "international_phone": "+44 20 7381 5485",
+        "website": "https://drkinghealth.com/",
         "about_us_url": None,
         "category": "Food Manufacturer",
         "services_observed": [
@@ -89,6 +89,15 @@ CONFIG = ProfileConfig(
     footer_icon="🌱",
     footer_brand="seedAI",
     output_filename="index.html",
+    logo_file="logo.jpg",
+    logo_rotate_deg=3.0,
+    related_profiles=[
+        {
+            "name": "Herbal Zen — Profile",
+            "url": "https://seedaiuk.github.io/herbal-zen/",
+            "icon": "🌿",
+        }
+    ],
 )
 
 

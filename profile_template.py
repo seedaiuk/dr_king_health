@@ -69,6 +69,13 @@ class ProfileConfig:
     # ---- Output ----
     output_filename: str = "index.html"
 
+    # ---- Related profiles (cross-links between profile repos) ----
+    related_profiles: list[dict[str, str]] = field(default_factory=list)
+
+    # ---- Company logo ----
+    logo_file: str | None = None
+    logo_rotate_deg: float = 3.0
+
 
 # ---------------------------------------------------------------------------
 # Places API wiring (shared)
@@ -431,6 +438,21 @@ img {
     border: 1px solid #ddd;
     border-radius: 4px;
 }
+.company-logo {
+    width: 48px;
+    height: 48px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    margin: 0;
+    display: block;
+}
 .meta, .bottom-line {
     background: #f9f9f9;
     border-left: 4px solid #1a3c5a;
@@ -610,11 +632,25 @@ def render_html(
     lines.append("</div>")
 
     # ---- Header ----
-    lines.append(f'<h1>{config.h1_emoji} {_esc(config.h1_text)}</h1>')
+    logo_html = ""
+    if config.logo_file:
+        logo_html = (
+            f'<span class="company-logo" style="transform: rotate({config.logo_rotate_deg}deg);">'
+            f'<img src="{_esc(config.logo_file)}" alt="{_esc(config.company_name)} logo" '
+            f'aria-hidden="true"></span>'
+        )
+    lines.append(f'<h1>{logo_html}{config.h1_emoji} {_esc(config.h1_text)}</h1>')
     lines.append(f'<p><strong>Source:</strong> {_esc(gmaps.get("source"))}</p>')
     lines.append(f'<p><strong>Live API:</strong> {gmaps.get("live")}</p>')
     if gmaps.get("live_error"):
         lines.append(f'<p><strong>Live error:</strong> {_esc(gmaps.get("live_error"))}</p>')
+    if config.related_profiles:
+        related = " · ".join(
+            f'<a href="{_esc(rel.get("url",""))}" target="_blank" rel="noopener noreferrer">'
+            f'{_esc(rel.get("icon","📋"))} {_esc(rel.get("name",""))}</a>'
+            for rel in config.related_profiles
+        )
+        lines.append(f'<p><strong>Related:</strong> {related}</p>')
     lines.append("")
 
     # ---- Google Maps Business Details ----
