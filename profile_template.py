@@ -648,15 +648,13 @@ def render_html(
 
     # ---- Current info at top (prominent header block) ----
     lines.append("<hr>")
-    lines.append('<p><strong>Source:</strong> '
-                 f'{_esc(gmaps.get("source"))}</p>')
-    lines.append(f'<p><strong>Live API:</strong> {gmaps.get("live")}</p>')
+    lines.append(f'<h2>📄 Source: {_esc(gmaps.get("source"))}</h2>')
+    lines.append(f'<h2>🔌 Live API: {gmaps.get("live")}</h2>')
     if gmaps.get("live_error"):
-        lines.append(f'<p><strong>Live error:</strong> {_esc(gmaps.get("live_error"))}</p>')
+        lines.append(f'<h2>⚠️ Live error: {_esc(gmaps.get("live_error"))}</h2>')
     if config.site_url:
-        lines.append(f'<p><strong>Home:</strong> '
-                     f'<a href="{_esc(config.site_url)}" target="_blank" '
-                     f'rel="noopener noreferrer">{_esc(config.site_url)}</a></p>')
+        lines.append(f'<h2>🏠 Home: <a href="{_esc(config.site_url)}" target="_blank" '
+                     f'rel="noopener noreferrer">{_esc(config.site_url)}</a></h2>')
     if config.related_profiles:
         related = " · ".join(
             f'<a href="{_esc(rel.get("url",""))}" target="_blank" '
@@ -664,14 +662,12 @@ def render_html(
             f'{_esc(rel.get("name",""))}</a>'
             for rel in config.related_profiles
         )
-        lines.append(f'<p><strong>Related:</strong> {related}</p>')
+        lines.append(f'<h2>🔗 Related: {related}</h2>')
 
     # ---- Current contact details (new data — most prominent) ----
-    lines.append('<p><strong>Current phone:</strong> '
-                 f'{_esc(gmaps.get("phone", ""))}</p>')
+    lines.append(f'<h2>📞 Current phone: {_esc(gmaps.get("phone", ""))}</h2>')
     if gmaps.get("website"):
-        lines.append(f'<p><strong>Current website:</strong> '
-                     f'{_link("website", gmaps.get("website"))}</p>')
+        lines.append(f'<h2>🌐 Current website: {_link("website", gmaps.get("website"))}</h2>')
 
     lines.append("")
     lines.append("<hr>")
